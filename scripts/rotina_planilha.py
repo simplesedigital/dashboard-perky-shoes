@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rotina diária da planilha "PERKY • Business Plan 2026": grava D-3..D-1 nas abas do mês.
 
-Uso:  python3 scripts/rotina_planilha.py [--dias 3] [--dry]
+Uso:  python3 scripts/rotina_planilha.py [--dias 3] [--dry | --dry-run]
 Fontes (somente leitura): GA4, VNDA, Google Ads (774-857-6886), Meta Ads (act_1060737629728288).
 Escreve direto na planilha pela Sheets API com a conta de serviço de GA4_SERVICE_ACCOUNT_JSON_B64
 (a planilha precisa estar compartilhada como Editor com essa conta).
@@ -162,6 +162,9 @@ def main():
     if "--dry" in sys.argv:
         print(json.dumps({"dias": days, "dados": dados, "celulas": len(data), "erros": erros}, ensure_ascii=False, default=str)[:3000])
         return
+    if "--dry-run" in sys.argv:  # coleta e confere tudo, sem gravar
+        print(("ERRO: " + " | ".join(erros)) if erros else f"OK (dry-run: {len(data)} células)")
+        sys.exit(1 if erros else 0)
     if data:
         req(f"{base}:batchUpdate", stok, {"valueInputOption": "RAW", "data": data}, "POST")
         # confere: lê de volta e compara
