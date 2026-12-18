@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="x-apple-disable-message-reformatting" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light only" />
+<title>Perky + Termolar chegou</title>
+<style>
+body{margin:0;padding:0;width:100%!important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0;}
+img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;}
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#F3ECDF;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3ECDF;">Alpargatas, mateira, porta-erva e chaveiro: a coleção Perky + Termolar chegou. E o combo do mate sai com 10% OFF.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F3ECDF" style="background-color:#F3ECDF;">
+<tr><td align="center" style="padding:0;">
+<!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" align="center"><tr><td><![endif]-->
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;max-width:600px;background-color:#FFFFFF;">
+<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><a href="https://www.perkyshoes.com/perky-termolar?utm_source=bevean&utm_medium=email&utm_campaign=transmissao_termolar_parceria&utm_content=email1_banner1" target="_blank" style="display:block;text-decoration:none;"><img src="https://cdn.bevean.com/7dfa13f1-c2c8-4057-9483-083624b98f9a/files/79b71f22-cf15-4e14-8413-02dbad8a344a-1797625321126-pk-26-news-termolar-parceria-01.png" alt="Tem novidade buena no site! A parceria Perky + Termolar chegou para celebrar aquilo que a gente ama: o mate, os encontros e os momentos compartilhados. Quero comprar" width="600" height="725" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;" /></a></td></tr>
+<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><a href="https://www.perkyshoes.com/perky-termolar?utm_source=bevean&utm_medium=email&utm_campaign=transmissao_termolar_parceria&utm_content=email1_banner2" target="_blank" style="display:block;text-decoration:none;"><img src="https://cdn.bevean.com/7dfa13f1-c2c8-4057-9483-083624b98f9a/files/d38e0b95-22e3-46d4-b984-07d98af07ae5-1797625322411-pk-26-news-termolar-parceria-02.png" alt="Mate é presente. Um mate, mil jeitos de aproveitar o verano: alpargatas, mateira, porta-erva e chaveiro. Ver favoritos" width="600" height="1162" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;" /></a></td></tr>
+<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><a href="https://www.perkyshoes.com/produto/combo-termolar-y-perky-1212?utm_source=bevean&utm_medium=email&utm_campaign=transmissao_termolar_parceria&utm_content=email1_banner3" target="_blank" style="display:block;text-decoration:none;"><img src="https://cdn.bevean.com/7dfa13f1-c2c8-4057-9483-083624b98f9a/files/7f65e2b9-348c-4baa-b2dd-6679a31d8359-1797625323324-pk-26-news-termolar-parceria-03.png" alt="Seu mate, seu combo, seu verano! Leve a mateira + chaveiro + porta-erva com 10% OFF. Quero comprar" width="600" height="606" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;" /></a></td></tr>
+<tr><td align="center" bgcolor="#FFFBEF" style="background-color:#FFFBEF;padding:18px 24px 18px 24px;"><p style="margin:0;color:#7A6A55;-webkit-text-fill-color:#7A6A55;font-size:10px;font-family:Tahoma, sans-serif;line-height:1.5;">Combo Termolar y Perky (mateira + chaveiro + porta-erva) com 10% OFF já aplicado no preço do site. Coleção Perky + Termolar sujeita à disponibilidade de estoque.</p></td></tr>
+<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><img src="https://cdn.bevean.com/7dfa13f1-c2c8-4057-9483-083624b98f9a/files/6fdb0abc-8fa2-44e6-a43e-7bd0422da20e-1797612907496-pk-26-news-cadernos-trio-06.png" alt="Atendimento: sac@perkyshoes.com · +55 (51) 9 8624-1434 · Segunda a sexta, 10h às 17h" width="600" height="108" style="display:block;width:100%;max-width:600px;height:auto;border:0;" /></td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>
