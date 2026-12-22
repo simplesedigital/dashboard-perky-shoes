@@ -12,6 +12,12 @@ Entregas, sempre as três:
 
 Escreva tudo em português. Trabalhe numa pasta do scratchpad (`$W`). `$K` = esta pasta da skill.
 
+## Acesso ao site e às fontes
+
+- **Cloudflare do perkyshoes.com:** chamadas automáticas (curl, Python) ao domínio da loja recebem 403 "Attention Required! | Cloudflare". Em dez/2026 pedimos à VNDA uma regra liberando a faixa **160.79.104.0/21**, que é por onde saem todas as sessões do Claude na nuvem (o IP muda a cada chamada dentro dessa faixa; não há nada a configurar no ambiente). Sessões rodando no computador de alguém saem pelo IP local e continuam sujeitas ao bloqueio. Se ainda receber 403, use o navegador automático (Playwright, Chromium headless com User-Agent de Chrome desktop), que passa pelo Cloudflare, e anote o Ray ID (cabeçalho `cf-ray`) para o suporte da VNDA.
+- **Nada essencial depende do site:** produtos, estoque, imagens e pedidos vêm de api.vnda.com.br; vídeos vêm do manifesto do PowerClip, que exige o parâmetro `domain=www.perkyshoes.com` (sem ele: 403 "missing request origin"). Veja `checar_videos_powerclip.py`.
+- **PostHog:** o conector precisa estar logado na conta da organização **Perky Shoes** (projeto 694276). Se `project-get` mostrar outro projeto ou organização (ex.: um "Default project" vazio), o login foi feito na conta errada: peça para reconectar o conector com a conta da Perky.
+
 ## Passo a passo
 
 1. **Coleta (VNDA + PowerClip + imagens)**
