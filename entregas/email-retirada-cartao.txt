@@ -39,7 +39,7 @@
 <tr><td align="center" bgcolor="#FFFBEF" style="background-color:#FFFBEF;background:#FFFBEF;padding:28px 24px 26px 24px;">
 <p style="margin:0 0 6px 0;font-size:30px;line-height:1;">📍</p>
 <p style="margin:0 0 8px 0;color:#382d2a;-webkit-text-fill-color:#382d2a;font-size:19px;font-weight:700;font-family:Tahoma, sans-serif;line-height:1.35;">Onde retirar</p>
-<p style="margin:0;color:#5f5245;-webkit-text-fill-color:#5f5245;font-size:15px;font-family:Tahoma, sans-serif;line-height:1.6;">Escritório Perky<br>Rua Azevedo Sodré, 42 · Passo da Areia, Porto Alegre<br><b>Das 10h às 17h</b></p>
+<p style="margin:0;color:#5f5245;-webkit-text-fill-color:#5f5245;font-size:15px;font-family:Tahoma, sans-serif;line-height:1.6;">Escritório Perky<br>Rua Azevedo Sodré, 42 · Passo da Areia, Porto Alegre<br><b>De segunda a sexta, das 10h às 17h</b></p>
 </td></tr>
 <tr><td align="center" bgcolor="#F6D3DC" style="background-color:#F6D3DC;background:#F6D3DC;padding:28px 24px 26px 24px;">
 <p style="margin:0 0 6px 0;font-size:30px;line-height:1;">🎁</p>
@@ -135,7 +135,7 @@
 <tr><td align="center" bgcolor="#FFFBEF" style="background-color:#FFFBEF;background:#FFFBEF;padding:28px 24px 26px 24px;">
 <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.perkyshoes.com/presentes-de-natal?utm_source=bevean&utm_medium=email&utm_campaign=transmissao_retirada_cartao&utm_content=email1_vertodos" style="height:48px;v-text-anchor:middle;width:300px;" arcsize="50%" stroke="f" fillcolor="#382d2a"><w:anchorlock/><center style="color:#ffffff;font-family:Tahoma, sans-serif;font-size:14px;font-weight:bold;">VER TODOS OS PRESENTES</center></v:roundrect><![endif]-->
 <!--[if !mso]><!--><a href="https://www.perkyshoes.com/presentes-de-natal?utm_source=bevean&utm_medium=email&utm_campaign=transmissao_retirada_cartao&utm_content=email1_vertodos" target="_blank" style="display:inline-block;background-color:#382d2a;background:#382d2a;color:#ffffff;-webkit-text-fill-color:#ffffff;font-size:14px;font-weight:700;letter-spacing:1px;font-family:Tahoma, sans-serif;text-decoration:none;padding:15px 38px;border-radius:26px;">VER TODOS OS PRESENTES</a><!--<![endif]-->
-<p style="margin:18px 0 0 0;color:#999999;-webkit-text-fill-color:#999999;font-size:10px;font-family:Tahoma, sans-serif;line-height:1.5;">Retirada disponível no escritório Perky (Rua Azevedo Sodré, 42, Passo da Areia, Porto Alegre/RS), das 10h às 17h. O pedido fica pronto para retirada em 1 dia útil. Estoque limitado.</p>
+<p style="margin:18px 0 0 0;color:#999999;-webkit-text-fill-color:#999999;font-size:10px;font-family:Tahoma, sans-serif;line-height:1.5;">Retirada disponível no escritório Perky (Rua Azevedo Sodré, 42, Passo da Areia, Porto Alegre/RS), de segunda a sexta, das 10h às 17h. O pedido fica pronto para retirada em 1 dia útil. Estoque limitado.</p>
 </td></tr>
 
 <!-- SELOS INSTITUCIONAIS -->
