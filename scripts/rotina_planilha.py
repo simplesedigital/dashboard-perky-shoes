@@ -2,6 +2,8 @@
 """Rotina diária da planilha "PERKY • Business Plan 2026": grava D-3..D-1 nas abas do mês.
 
 Uso:  python3 scripts/rotina_planilha.py [--dias 3] [--dry | --dry-run]
+Também lança na aba "Vale Presente" os pedidos dos últimos 7 dias com vale-presente (uma linha por vale,
+sem repetir pedido já lançado) e atualiza o status de pagamento das linhas que já estão lá.
 Fontes (somente leitura): GA4, VNDA, Google Ads (774-857-6886), Meta Ads (act_1060737629728288).
 Escreve direto na planilha pela Sheets API com a conta de serviço de GA4_SERVICE_ACCOUNT_JSON_B64
 (a planilha precisa estar compartilhada como Editor com essa conta).
@@ -121,6 +123,63 @@ def coleta(a, b, days):
     return out
 
 
+VALE_ABA = "Vale Presente"
+VALE_IDS = {1213, 1214, 1215, 1216}  # produtos VALE PRESENTE R$ 249/349/549/199
+VALE_STATUS = {"confirmed": "Pago", "received": "Aguardando pagamento", "canceled": "Cancelado"}
+
+
+def eh_vale(item):
+    return item.get("product_id") in VALE_IDS or str(item.get("product_name", "")).upper().startswith("VALE PRESENTE")
+
+
+def vale_presente(stok, gravar):
+    """Retorna quantas linhas novas lançou. Mexe só nas colunas A:I e L das linhas novas e na C das existentes."""
+    base = f"https://sheets.googleapis.com/v4/spreadsheets/{SHEET}/values"
+    agora = dt.datetime.now(BRT)
+    s0 = (agora.date() - dt.timedelta(days=8)).isoformat(); s1 = (agora.date() + dt.timedelta(days=1)).isoformat()
+    achados, p = [], 1
+    while True:
+        rr = curl_json(f"https://api.vnda.com.br/api/v2/orders?start={s0}&finish={s1}&per_page=100&page={p}")
+        if not rr or not isinstance(rr, list):
+            break
+        for x in rr:
+            for it in x.get("items") or []:
+                if eh_vale(it):
+                    achados.append((x, it))
+        p += 1
+    vals = req(f"{base}/" + urllib.parse.quote(f"'{VALE_ABA}'!A2:I"), stok).get("values", [])
+    linhas = {(r[1] if len(r) > 1 else "", r[6] if len(r) > 6 else ""): i + 2 for i, r in enumerate(vals)}
+    prox = max([i + 2 for i, r in enumerate(vals) if len(r) > 1 and r[1]] or [1]) + 1
+    data, clientes, novos = [], {}, 0
+    for x, it in achados:
+        chave = (x["code"], it.get("product_name", ""))
+        status = VALE_STATUS.get(x["status"], x["status"])
+        if chave in linhas:
+            data.append({"range": f"'{VALE_ABA}'!C{linhas[chave]}", "values": [[status]]})
+            continue
+        cid = x.get("client_id")
+        if cid not in clientes:
+            try:
+                c = curl_json(f"https://api.vnda.com.br/api/v2/clients/{cid}")
+            except Exception:
+                c = {}
+            clientes[cid] = c if isinstance(c, dict) else {}
+        c = clientes[cid]
+        nome = " ".join(filter(None, [c.get("first_name"), c.get("last_name")])).strip()
+        quando = dt.datetime.fromisoformat(x["received_at"]).astimezone(BRT).replace(tzinfo=None)
+        serial = (quando - dt.datetime(1899, 12, 30)).total_seconds() / 86400
+        data.append({"range": f"'{VALE_ABA}'!A{prox}:I{prox}", "values": [[
+            round(serial, 6), x["code"], status, nome, x.get("email") or c.get("email") or "", c.get("phone") or "",
+            it.get("product_name", ""), float(it.get("price") or 0), int(it.get("quantity") or 1)]]})
+        data.append({"range": f"'{VALE_ABA}'!L{prox}", "values": [["Não enviar" if status == "Cancelado" else "Pendente"]]})
+        linhas[chave] = prox; prox += 1; novos += 1
+    data.append({"range": f"'{VALE_ABA}'!Q7", "values": [[
+        agora.strftime("%d/%m/%Y %H:%M") + f": {novos} pedido(s) novo(s) com vale nos últimos 7 dias"]]})
+    if gravar:
+        req(f"{base}:batchUpdate", stok, {"valueInputOption": "RAW", "data": data}, "POST")
+    return novos
+
+
 def col(n):
     s = ""
     while n:
@@ -159,8 +218,13 @@ def main():
     d1 = dt.date.fromisoformat(days[-1])
     if abas_ok.get(ABAS[d1.month - 1]):
         data.append({"range": f"'{ABAS[d1.month - 1]}'!E5", "values": [[d1.day]]})
+    gravar = "--dry" not in sys.argv and "--dry-run" not in sys.argv
+    try:
+        vales = vale_presente(stok, gravar)
+    except Exception as e:
+        vales = None; erros.append("vale-presente: " + str(e)[:200])
     if "--dry" in sys.argv:
-        print(json.dumps({"dias": days, "dados": dados, "celulas": len(data), "erros": erros}, ensure_ascii=False, default=str)[:3000])
+        print(json.dumps({"dias": days, "vales_novos": vales, "dados": dados, "celulas": len(data), "erros": erros}, ensure_ascii=False, default=str)[:3000])
         return
     if "--dry-run" in sys.argv:  # coleta e confere tudo, sem gravar
         print(("ERRO: " + " | ".join(erros)) if erros else f"OK (dry-run: {len(data)} células)")
